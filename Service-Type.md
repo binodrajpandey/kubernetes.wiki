@@ -75,5 +75,10 @@ Here we have filtered the service by labels.
 
 Now find the node IP and browse <nodeIp:31000>
 
+Now you can delete service.
+
+`kubectl delete svc my-service`
+`kubectl get pods` pod also deleted, why? because of labels.
+
 2. ClusterIP
 3. Node balancer
