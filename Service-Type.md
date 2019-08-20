@@ -1,0 +1,79 @@
+# Service Type
+
+1. Node Port 
+
+ It expose our app to the external world of the internet.
+
+ - Pods are ephemeral, We can not trust pod IP. When Pod gets destroyed it will be recreated with different IP.<br/>
+ - There is no connectivity between user and pod
+
+ In order to address above two problem, We need NodePort to expose application to outside world. Once the service is deployed we can access the web application deployed in the pod can be accessed using node Ip and node port. Service of type node port can be with in single node or span over many nodes.
+ 
+ There are three types of ports in the kubernetes.
+ - Node Port : Port on the node where pod is running. The range is from 30000-32767. 
+ - Port: Port on the service itself.
+ - Target Port: This is the port on actual pod where web app is running. Typically service port and target port is same.
+ 
+ Downside of NodePort
+- you can have only a service per port.
+- port range between 30000-32767
+- If node Ip is changed, you have to deal with that.
+
+So, it is not recommended for production to directly expose your app. If you have a service that doesn't have to be always available or you are very cost sensitive, this could be useful. eg. demo app.  
+*
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.7.9
+        ports:
+        - containerPort: 80
+```
+kubectl create -f deployment.yaml
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-service
+  labels:
+    app: nginx #Same labels of deployment to make deployment consistent
+spec:
+  selector:
+     app: nginx #exact pod lables of the deployment
+  type: NodePort
+  ports:
+  - nodePort: 31000 #optional
+    port: 80
+    targetPort: 80
+```
+`kubectl create -f service.yaml`
+
+Now test the service.
+
+`kubectl get svc -l app=nginx`
+
+Here we have filtered the service by labels.
+
+`kubectl describe svc my-service`
+`kubectl get po -o wide`
+
+Now find the node IP and browse <nodeIp:31000>
+
+2. ClusterIP
+3. Node balancer
