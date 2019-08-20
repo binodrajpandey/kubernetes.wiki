@@ -17,7 +17,7 @@
  Downside of NodePort
 - you can have only a service per port.
 - port range between 30000-32767
-- If node Ip is changed, you have to deal with that.
+- If node Ip is changed, you have to deal with that. Which nodeIp and node port will you provide to the end-user?
 
 So, it is not recommended for production to directly expose your app. If you have a service that doesn't have to be always available or you are very cost sensitive, this could be useful. eg. demo app.  
 *
@@ -77,8 +77,11 @@ Now find the node IP and browse <nodeIp:31000>
 
 Now you can delete service.
 
-`kubectl delete svc my-service`
-`kubectl get pods` pod also deleted, why? because of labels.
+```
+kubectl delete svc my-service
+kubectl get pods
+```
+ the pod also deleted, why? because of labels.
 
 2. ClusterIP
 3. Node balancer
