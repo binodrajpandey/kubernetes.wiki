@@ -113,3 +113,4 @@ kubectl get pods
 4. Create service of type clusterIP which connects to master Redis
 5. Create a service of type clusterIP which connects to slave Redis.
 6. Create a service of type LoadBalancer which connects to frontend app.
+follow this video https://www.youtube.com/watch?v=dVDElh_Kd48
