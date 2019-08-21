@@ -1,3 +1,7 @@
+Service is used to communicate between the pods and with the external words. labels and selectors are used to connect which pods to connect to which service.
+
+## Service Types.
+There are 3 types of service in Kubernetes.
 ## 1. Node Port 
 
  It exposes our app to the external world of the internet.
@@ -114,4 +118,3 @@ kubectl get pods
 5. Create a service of type clusterIP which connects to slave Redis.
 6. Create a service of type LoadBalancer which connects to frontend app.
 follow this video https://www.youtube.com/watch?v=dVDElh_Kd48
-Note: labels and selectors are used to connect which pods to connect to the service.
