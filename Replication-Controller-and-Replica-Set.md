@@ -10,6 +10,8 @@
 - Traffic will be distributed equally among all the application instances that serve user request the earliest possible. ie. better performance.
 - Let's suppose you deploy one instance of your web app in EKS Cluster when the number of users increases you need to increase replicas to 3 in the spec section of replication file. Now, if the resources like CPU, RAM or discs go run out, New node will spin out and if you increase replicas from 3 to 4 it will have a new instance in the new node.
 
+<b> How to scale???<b>
+`kubectl scale rc nginx-rc --replicas=5`
 
 <b> Replication Controller is old and is replaced by ReplicaSet <b>
 
