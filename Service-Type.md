@@ -2,23 +2,23 @@
 
 1. Node Port 
 
- It expose our app to the external world of the internet.
+ It exposes our app to the external world of the internet.
 
  - Pods are ephemeral, We can not trust pod IP. When Pod gets destroyed it will be recreated with different IP.<br/>
  - There is no connectivity between user and pod
 
- In order to address above two problem, We need NodePort to expose application to outside world. Once the service is deployed we can access the web application deployed in the pod can be accessed using node Ip and node port. Service of type node port can be with in single node or span over many nodes.
+ In order to address the above two problems, We need NodePort to expose the application to the outside world. Once the service is deployed we can access the web application deployed in the pod can be accessed using node Ip and node port. Service of type node port can be within single node or span over many nodes.
  
- There are three types of ports in the kubernetes.
+ There are three types of ports in the Kubernetes.
  - Node Port : Port on the node where pod is running. The range is from 30000-32767. 
  - Port: Port on the service itself.
  - Target Port: This is the port on actual pod where web app is running. Typically service port and target port is same.
  
  Downside of NodePort
 - you can have only a service per port.
-- port range between 30000-32767
-- If node Ip is changed, you have to deal with that. Which nodeIp and node port will you provide to the end-user?
-- In case of pods on different node, which IP will you provide to the user?
+- the port range between 30000-32767
+- If node Ip is changed, you have to deal with that. Which node IP and node port will you provide to the end-user?
+- In case of pods on a different node, which IP will you provide to the user?
 - not comfortable to use IP and port.
 - How is traffic balanced equally among all node inside the cluster?
 
@@ -86,7 +86,7 @@ kubectl get pods
 ```
  the pod also deleted, why? because of labels.
 
-2. ClusterIP
+2. Node Balancer
 - It can solve the downside of NodePort.
 - Costlier
 - Solution is ingress
@@ -98,9 +98,12 @@ kubectl get svc -l app=nginx
 kubectl describe service my-service
 ```
 Now Copy LoadBalancer Ingress IP and browse to the internet: eg: 104.198.43.137/ You will see the default webpage of nginx.
-kubectl delete service my-service
+
+`kubectl delete service my-service`
 
 this commands also deletes deployments like we mentioned earlier. To verify 
 kubectl get pods
 
-3. Node balancer
+3. ClusterIP
+- It is a default service type in the Kubernetes.
+- Suppose you have an application which contains frontend and backend database. You shouldn't directly expose your backend database to the external world, however, make accessible to the frontend app. In that case, you need to have a service of type clusterIP. ie. Only reachable within the cluster.
