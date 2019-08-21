@@ -1,6 +1,6 @@
-# Service Types
+## Service Types
 
-1. Node Port 
+## 1. Node Port 
 
  It exposes our app to the external world of the internet.
 
@@ -86,7 +86,7 @@ kubectl get pods
 ```
  the pod also deleted, why? because of labels.
 
-2. Load Balancer
+## 2. Load Balancer
 - It can solve the downside of NodePort.
 - Costlier
 - Solution is ingress
@@ -104,11 +104,11 @@ Now Copy LoadBalancer Ingress IP and browse to the internet: eg: 104.198.43.137/
 this commands also deletes deployments like we mentioned earlier. To verify 
 kubectl get pods
 
-3. ClusterIP
+## 3. ClusterIP
 - It is a default service type in the Kubernetes.
 - Suppose you have an application which contains frontend and backend database. You shouldn't directly expose your backend database to the external world, however, make accessible to the frontend app. In that case, you need to have a service of type clusterIP. ie. Only reachable within the cluster.
 
-# Demo:
+### Demo:
 1. Create Redis master deployment
 2. Create Redis slave deployment
 3. Create front end deployment
