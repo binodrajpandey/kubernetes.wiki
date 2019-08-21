@@ -1,5 +1,3 @@
-## Service Types
-
 ## 1. Node Port 
 
  It exposes our app to the external world of the internet.
