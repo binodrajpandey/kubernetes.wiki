@@ -1,4 +1,4 @@
-# Service Type
+# Service Types
 
 1. Node Port 
 
@@ -7,12 +7,12 @@
  - Pods are ephemeral, We can not trust pod IP. When Pod gets destroyed it will be recreated with different IP.<br/>
  - There is no connectivity between user and pod
 
- In order to address the above two problems, We need NodePort to expose the application to the outside world. Once the service is deployed we can access the web application deployed in the pod can be accessed using node Ip and node port. Service of type node port can be within single node or span over many nodes.
+ In order to address the above two problems, We need NodePort to expose the application to the outside world. Once the service is deployed we can access the web application deployed in the pod can be accessed using node Ip and node port. Service of type node port can be within a single node or span over many nodes.
  
  There are three types of ports in the Kubernetes.
- - Node Port : Port on the node where pod is running. The range is from 30000-32767. 
+ - Node Port: Port on the node where the pod is running. The range is from 30000-32767. 
  - Port: Port on the service itself.
- - Target Port: This is the port on actual pod where web app is running. Typically service port and target port is same.
+ - Target Port: This is the port on actual pod where web app is running. Typically service port and target port is the same.
  
  Downside of NodePort
 - you can have only a service per port.
@@ -22,8 +22,8 @@
 - not comfortable to use IP and port.
 - How is traffic balanced equally among all node inside the cluster?
 
-So, it is not recommended for production to directly expose your app. If you have a service that doesn't have to be always available or you are very cost sensitive, this could be useful. eg. demo app.  
-*
+So, it is not recommended for production to directly expose your app. If you have a service that doesn't have to be always available or you are very cost-sensitive, this could be useful. eg. demo app.  
+
 ```
 apiVersion: apps/v1
 kind: Deployment
@@ -86,7 +86,7 @@ kubectl get pods
 ```
  the pod also deleted, why? because of labels.
 
-2. Node Balancer
+2. Load Balancer
 - It can solve the downside of NodePort.
 - Costlier
 - Solution is ingress
