@@ -107,3 +107,11 @@ kubectl get pods
 3. ClusterIP
 - It is a default service type in the Kubernetes.
 - Suppose you have an application which contains frontend and backend database. You shouldn't directly expose your backend database to the external world, however, make accessible to the frontend app. In that case, you need to have a service of type clusterIP. ie. Only reachable within the cluster.
+
+#Demo:
+1. Create Redis master deployment
+2. Create Redis slave deployment
+3. Create front end deployment
+4. Create service of type clusterIP which connects to master Redis
+5. Create a service of type clusterIP which connects to slave Redis.
+6. Create a service of type LoadBalancer which connects to frontend app.
