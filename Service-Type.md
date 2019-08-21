@@ -108,7 +108,7 @@ kubectl get pods
 - It is a default service type in the Kubernetes.
 - Suppose you have an application which contains frontend and backend database. You shouldn't directly expose your backend database to the external world, however, make accessible to the frontend app. In that case, you need to have a service of type clusterIP. ie. Only reachable within the cluster.
 
-#Demo:
+# Demo:
 1. Create Redis master deployment
 2. Create Redis slave deployment
 3. Create front end deployment
