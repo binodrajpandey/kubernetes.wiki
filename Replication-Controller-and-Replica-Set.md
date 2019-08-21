@@ -14,5 +14,8 @@
 
 `kubectl scale rc nginx-rc --replicas=5`
 
+Now delete replication controller
+`kubectl delete -f nginx-rc.yaml` #deletes everything that it had created
+
 <b> Replication Controller is old and is replaced by ReplicaSet <b>
 
