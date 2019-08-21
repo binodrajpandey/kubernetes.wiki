@@ -97,5 +97,10 @@ kubectl create -f my-service-lb.yaml
 kubectl get svc -l app=nginx
 kubectl describe service my-service
 ```
+Now Copy LoadBalancer Ingress IP and browse to the internet: eg: 104.198.43.137/ You will see the default webpage of nginx.
+kubectl delete service my-service
+
+this commands also deletes deployments like we mentioned earlier. To verify 
+kubectl get pods
 
 3. Node balancer
