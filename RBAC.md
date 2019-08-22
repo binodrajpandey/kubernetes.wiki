@@ -72,7 +72,7 @@ roleRef:
   apiGroup: rbac.authorization.k8s.io
 ```
 
-Role Examples
+### Role Examples
 Only the rules section is shown in the following examples.
 
 Allow reading the resource “pods” in the core API group:
