@@ -34,4 +34,5 @@ rules:
 ```
 ### RoleBinding and ClusterRoleBinding
 - A role binding grants the permissions defined in a role to a user or set of users.
-- It holds a list of subjects (users, groups, or service accounts), and a reference to the role being granted. - - - Permissions can be granted within a namespace with a RoleBinding, or cluster-wide with a ClusterRoleBinding.
+- It holds a list of subjects (users, groups, or service accounts), and a reference to the role being granted.
+- Permissions can be granted within a namespace with a RoleBinding, or cluster-wide with a ClusterRoleBinding.
