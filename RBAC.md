@@ -121,3 +121,66 @@ rules:
 - nonResourceURLs: ["/healthz", "/healthz/*"] # '*' in a nonResourceURL is a suffix glob match
   verbs: ["get", "post"]
 ```
+
+### Role Binding Examples
+Only the subjects section of a RoleBinding is shown in the following examples.
+
+For a user named “alice@example.com”:
+```
+subjects:
+- kind: User
+  name: "alice@example.com"
+  apiGroup: rbac.authorization.k8s.io
+```
+For a group named “frontend-admins”:
+```
+subjects:
+- kind: Group
+  name: "frontend-admins"
+  apiGroup: rbac.authorization.k8s.io
+```
+For the default service account in the kube-system namespace:
+```
+subjects:
+- kind: ServiceAccount
+  name: default
+  namespace: kube-system
+```
+For all service accounts in the “qa” namespace:
+```
+subjects:
+- kind: Group
+  name: system:serviceaccounts:qa
+  apiGroup: rbac.authorization.k8s.io
+```
+For all service accounts everywhere:
+```
+subjects:
+- kind: Group
+  name: system:serviceaccounts
+  apiGroup: rbac.authorization.k8s.io
+```
+For all authenticated users (version 1.5+):
+```
+subjects:
+- kind: Group
+  name: system:authenticated
+  apiGroup: rbac.authorization.k8s.io
+```
+For all unauthenticated users (version 1.5+):
+```
+subjects:
+- kind: Group
+  name: system:unauthenticated
+  apiGroup: rbac.authorization.k8s.io
+```
+For all users (version 1.5+):
+```
+subjects:
+- kind: Group
+  name: system:authenticated
+  apiGroup: rbac.authorization.k8s.io
+- kind: Group
+  name: system:unauthenticated
+  apiGroup: rbac.authorization.k8s.io
+```
