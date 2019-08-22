@@ -4,6 +4,7 @@ Containers expect configuration from
 - Environment variable
 
 How does this configuration is handled inside the pods in the Kubernetes? 
+
 Ans: using ConfigMap
 
 - ConfigMap Stores configuration data as key-value pairs
