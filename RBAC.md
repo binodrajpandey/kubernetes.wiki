@@ -1,0 +1,21 @@
+Role-based access control (RBAC) is a method of regulating access to a computer or network resources based on the roles of individual users within an enterprise.
+
+### Role and ClusterRole
+- In the RBAC API, a role contains rules that represent a set of permissions. 
+- Permissions are purely additive (there are no “deny” rules).
+- A role can be defined within a namespace with a Role, or cluster-wide with a ClusterRole. ie. The Role is namespace-scoped and ClusterRole is cluster-scoped.
+
+A Role can only be used to grant access to resources within a single namespace. Here’s an example Role in the “default” namespace that can be used to grant read access to pods:
+
+```
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  namespace: default
+  name: pod-reader
+rules:
+- apiGroups: [""] # "" indicates the core API group
+  resources: ["pods"]
+  verbs: ["get", "watch", "list"]
+```
+ It is an example Role in the “default” namespace that can be used to grant read access to pods.
