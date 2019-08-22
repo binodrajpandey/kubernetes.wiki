@@ -67,7 +67,7 @@ spec:
               key: special.how
   restartPolicy: Never
 ```
--Configure all key-value pairs in a ConfigMap as container environment variables.
+- Configure all key-value pairs in a ConfigMap as container environment variables.
 ```
 apiVersion: v1
 kind: ConfigMap
