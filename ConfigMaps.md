@@ -1,4 +1,4 @@
-Containers expect configuration from 
+<b> Containers expect configuration from </b>
 - Configuration files
 - Command line argument
 - Environment variable
