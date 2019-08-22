@@ -36,3 +36,21 @@ rules:
 - A role binding grants the permissions defined in a role to a user or set of users.
 - It holds a list of subjects (users, groups, or service accounts), and a reference to the role being granted.
 - Permissions can be granted within a namespace with a RoleBinding, or cluster-wide with a ClusterRoleBinding.
+
+The following RoleBinding grants the “pod-reader” role to the user “jane” within the “default” namespace. 
+```
+apiVersion: rbac.authorization.k8s.io/v1
+# This role binding allows "jane" to read pods in the "default" namespace.
+kind: RoleBinding
+metadata:
+  name: read-pods
+  namespace: default
+subjects:
+- kind: User
+  name: jane # Name is case sensitive
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role #this must be Role or ClusterRole
+  name: pod-reader # this must match the name of the Role or ClusterRole you wish to bind to
+  apiGroup: rbac.authorization.k8s.io
+```
