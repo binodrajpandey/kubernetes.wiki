@@ -1,7 +1,7 @@
 Containers expect configuration from 
-- configuration files
-- command line argument
-- Environment
+- Configuration files
+- Command line argument
+- Environment variable
 
 How does this configuration is handled inside the pods in the Kubernetes? 
 Ans: using ConfigMap
@@ -9,4 +9,40 @@ Ans: using ConfigMap
 - ConfigMap Stores configuration data as key-value pairs
 - If there is any sensitive data in the configuration, then we need another type of object is called secret.
 - We must create a ConfigMap before referencing it in a Pod spec.
+
+<b> syntax </b>
+`kubectl create configmap <map-name> <data-source> `
+data source can be directory, file or literal value.
+```
+kubectl create configmap myconfigmap --from-file=Users/binod/config/
+kubectl create configmap literalmap --from-literal=special.how=very
+kubectl get configmaps -o yaml
+```
+
+<b>How to use configmap inside pod spec? </b>
+There are two different ways to use this configmap in the pod.
+1. By using volume 
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: redis
+spec:
+  containers:
+  - name: redis
+    image: kubernetes/redis:v1
+    volumeMounts:
+    - mountPath:  /redis-master # Where the volume is mounted on
+      name: config # name of the volume
+  volumes: 
+    -name: config
+     configMap:
+      name: my-config #name of configmap we have created
+      items: 
+      - key: redis-config #file name
+        path: redis.conf  # target location where data will be present inside the pod
+```
+2. By using environment variable
+
+
 
