@@ -19,9 +19,10 @@ kubectl create configmap literalmap --from-literal=special.how=very
 kubectl get configmaps -o yaml
 ```
 
-<b>How to use configmap inside pod spec? </b>
-There are two different ways to use this configmap in the pod.
-1. By using volume 
+<b>How to use Configmap inside pod spec? </b>
+
+There are two different ways to use this Configmap in the pod.
+1. By using volumes 
 ```
 apiVersion: v1
 kind: Pod
