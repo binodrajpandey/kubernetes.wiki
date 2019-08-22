@@ -54,6 +54,8 @@ data:
   SPECIAL_LEVEL: very
   SPECIAL_TYPE: charm
 ```
+Use envFrom to define all of the ConfigMap’s data as container environment variables. The key from the ConfigMap becomes the environment variable name in the Pod.
+```
 apiVersion: v1
 kind: Pod
 metadata:
