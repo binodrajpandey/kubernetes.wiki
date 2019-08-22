@@ -19,6 +19,7 @@ kubectl create configmap myconfigmap --from-file=Users/binod/config/
 kubectl create configmap literalmap --from-literal=special.how=very
 kubectl get configmaps -o yaml
 ```
+You can see that filename is used as key and actual content is used as a value.
 
 <b>How to use Configmap inside pod spec? </b>
 
