@@ -34,6 +34,7 @@ spec:
     volumeMounts:
     - mountPath:  /redis-master # Where the volume is mounted on
       name: config # name of the volume
+      readonly: true
   volumes: 
     -name: config
      configMap:
