@@ -44,7 +44,8 @@ spec:
         path: redis.conf  # target location where data will be present inside the pod
 ```
 2. By using environment variable
-Define container environment variables using ConfigMap data
+
+- Define container environment variables using ConfigMap data
 ```
 apiVersion: v1
 kind: Pod
@@ -66,6 +67,7 @@ spec:
               key: special.how
   restartPolicy: Never
 ```
+-Configure all key-value pairs in a ConfigMap as container environment variables.
 ```
 apiVersion: v1
 kind: ConfigMap
