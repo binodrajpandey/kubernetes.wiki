@@ -20,5 +20,8 @@ Volume Types
 - data inside hostPath volume remains even after the pod is terminated
 - similar to docker volume
 - Host issues might cause the problem to hostPath
-- Don't use until you need it specifically
+- hostPath volumes are only suitable for development and testing. Don't use until you need it specifically
+-  In local clusters, the default StorageClass uses the hostPath provisioner. With hostPath volumes, your data 
+   lives in /tmp on the node the Pod is scheduled onto and does not move between nodes. If a Pod dies and gets 
+   scheduled to another node in the cluster, or the node is rebooted, the data is lost.
 
