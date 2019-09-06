@@ -27,7 +27,7 @@ users:
       command: aws-iam-authenticator
       env: null
 ```
-2. View Current Config
+2. View Current Context
 ```
 $ kubectl config current-context
 arn:aws:eks:ap-northeast-1:351540792571:cluster/dev-eks-cluster
@@ -37,7 +37,7 @@ arn:aws:eks:ap-northeast-1:351540792571:cluster/dev-eks-cluster
 $ kubectl config set-context eai --namespace=eai --cluster=arn:aws:eks:ap-northeast-1:351540792571:cluster/dev-eks-cluster --user=arn:aws:eks:ap-northeast-1:351540792571:cluster/dev-eks-cluster
 Context "eai" created.
 ```
-4. Use context
+4. Use created context
 ```
 $ kubectl config use-context eai
 Switched to context "eai".
